@@ -1,0 +1,6 @@
+# 開発・テスト用の依存パッケージ（本番コンテナには含まれない）。
+-r requirements.txt
+pytest==8.3.5
+httpx==0.28.1
+ruff==0.11.8
+selenium==4.32.0

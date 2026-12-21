@@ -1,0 +1,15 @@
+# main への PR で terraform plan を実行し、マージ時の変更内容を表示する（読み取り専用ロール）。
+name: Plan (prod)
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  plan:
+    if: github.event.pull_request.head.repo.full_name == github.repository # フォークからの PR では実行しない
+    uses: Aeniesrek/app-hosting-kit/.github/workflows/app-plan.yml@develop

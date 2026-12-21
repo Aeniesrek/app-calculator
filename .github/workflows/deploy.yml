@@ -1,0 +1,20 @@
+# デプロイ（main への push で本番デプロイ・課金が発生する）。app-hosting-kit の app-deploy.yml を呼び出す。
+# デプロイ先クラウドは app.yaml の cloud: で決まる（クラウドを移行しても本ファイルは変更不要）。
+name: Deploy (prod)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: prod-infra # deploy と destroy が同時に走らないようにする
+  cancel-in-progress: false
+
+permissions:
+  id-token: write # OIDC でクラウドに入るため
+  contents: read
+
+jobs:
+  deploy:
+    uses: Aeniesrek/app-hosting-kit/.github/workflows/app-deploy.yml@develop

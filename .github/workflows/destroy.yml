@@ -1,0 +1,17 @@
+# app-runtime の手動 destroy。毎晩 0:00 JST の自動 destroy はクラウド側で実行される。DynamoDB のデータは削除されない。
+name: Destroy (prod)
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: prod-infra
+  cancel-in-progress: false
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  destroy:
+    uses: Aeniesrek/app-hosting-kit/.github/workflows/app-destroy.yml@develop

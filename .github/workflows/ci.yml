@@ -1,0 +1,15 @@
+# CI。app-hosting-kit の app-ci.yml を呼び出す。バージョン（@v1）は app.yaml の kit_version と揃える。
+name: CI
+
+on:
+  push:
+    branches: [develop, "feature/**"]
+  pull_request:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: Aeniesrek/app-hosting-kit/.github/workflows/app-ci.yml@develop

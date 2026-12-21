@@ -1,0 +1,21 @@
+# アプリ設定（約束事 v1・3章）。アプリ側の要件だけを記述する。
+# クラウド固有の値（IAM ロール ARN・tfstate バケット）は GitHub Environments に登録する。
+kit_version: develop       # 参照する app-hosting-kit のバージョン（.github/workflows の @ と必ず揃える。v1 タグ作成後に v1 へ変更）
+
+name: calculator     # アプリ名。英小文字・数字・ハイフン、2〜20文字。全アプリで一意
+cloud: aws               # デプロイ先クラウド。aws / azure / gcp のいずれか1つ（1アプリ＝1クラウド）
+
+size:                    # コンピュートリソース
+  cpu: 256               # 0.25 vCPU
+  memory: 512            # MB
+  count: 2               # タスク数（2 AZ に1台ずつ。1台は Fargate Spot）
+
+storage:                 # データストア
+  enabled: true          # 使用しない場合は false
+  ttl_days: 30           # 計算履歴の保持日数（旧版と同じ 30 日）
+
+schedule:
+  nightly_stop: auto     # auto＝クラウドごとの既定（AWS は毎晩 0:00 JST に destroy）／off＝destroy しない（課金が継続）
+
+env:                     # アプリへ渡す追加の環境変数（秘密情報は書かない）
+  LOG_LEVEL: INFO

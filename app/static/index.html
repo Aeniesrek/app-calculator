@@ -1,0 +1,48 @@
+<!doctype html>
+<!--
+  電卓の画面（HTML）。ここには「部品の配置」だけを書く。
+    見た目（色・大きさ） → style.css
+    動き（ボタンを押したとき） → app.js
+-->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS Calculator</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1>AWS Calculator</h1>
+    <!-- 電卓本体 -->
+    <section class="calc">
+      <input id="display" class="display" type="text" inputmode="decimal"
+             autocomplete="off" placeholder="0" aria-label="計算式">
+      <!-- エラーメッセージ欄。role="alert" で読み上げソフトにも伝わる -->
+      <p id="error" class="error" role="alert"></p>
+      <!-- ボタン。data-key の文字が、押したときに表示欄へ足される（app.js） -->
+      <div class="keys">
+        <button data-key="(">(</button><button data-key=")">)</button>
+        <button id="btn-clear" class="op">C</button><button data-key="/" class="op">÷</button>
+        <button data-key="7">7</button><button data-key="8">8</button>
+        <button data-key="9">9</button><button data-key="*" class="op">×</button>
+        <button data-key="4">4</button><button data-key="5">5</button>
+        <button data-key="6">6</button><button data-key="-" class="op">−</button>
+        <button data-key="1">1</button><button data-key="2">2</button>
+        <button data-key="3">3</button><button data-key="+" class="op">+</button>
+        <button data-key="0" class="wide">0</button><button data-key=".">.</button>
+        <button id="btn-equals" class="eq">=</button>
+      </div>
+    </section>
+    <!-- 計算履歴。app.js がサーバーから取ってきて <li> を並べる -->
+    <section class="history">
+      <h2>計算履歴</h2>
+      <ul id="history"></ul>
+    </section>
+    <!-- バージョン表示（どのコミットが動いているか） -->
+    <footer id="version"></footer>
+  </main>
+  <!-- 動きのプログラム。部品を読み込んだ後に実行するため、最後に置く -->
+  <script src="/static/app.js"></script>
+</body>
+</html>

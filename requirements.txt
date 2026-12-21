@@ -1,0 +1,6 @@
+# 実行時の依存パッケージ（本番コンテナにも含まれる）。== でバージョンを固定する。
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+boto3==1.38.8  # ストレージアダプターの AWS 実装が使用する（アプリケーションコードからは import しない）
+# ストレージアダプター。v1 タグ作成までは develop を参照する。バージョンは app.yaml の kit_version と揃える。
+hosting-kit-storage @ https://github.com/Aeniesrek/app-hosting-kit/archive/refs/heads/develop.zip#subdirectory=adapters/python
