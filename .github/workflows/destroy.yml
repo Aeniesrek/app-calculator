@@ -14,4 +14,4 @@ permissions:
 
 jobs:
   destroy:
-    uses: Aeniesrek/app-hosting-kit/.github/workflows/app-destroy.yml@develop
+    uses: Aeniesrek/app-hosting-kit/.github/workflows/app-destroy.yml@v1

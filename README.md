@@ -5,7 +5,6 @@
 - 計算は `app/calculator.py`（式を構文木に変換し、許可した四則演算だけを Decimal で評価する。`eval` は使わない）
 - API：`POST /api/calculate`（`expression`）／`GET /api/history`（新しい順・既定20件）
 - 旧リポジトリ `aws-calculator` を app-hosting-kit 方式で作り直したもの（計算履歴は移行していない）
-- 現在は app-hosting-kit の v1 タグ作成前のため、`develop` を参照している
 
 ## 構成
 

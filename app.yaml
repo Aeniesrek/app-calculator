@@ -1,6 +1,6 @@
 # アプリ設定（約束事 v1・3章）。アプリ側の要件だけを記述する。
 # クラウド固有の値（IAM ロール ARN・tfstate バケット）は GitHub Environments に登録する。
-kit_version: develop       # 参照する app-hosting-kit のバージョン（.github/workflows の @ と必ず揃える。v1 タグ作成後に v1 へ変更）
+kit_version: v1            # 参照する app-hosting-kit のバージョン（.github/workflows の @v1 と必ず揃える）
 
 name: calculator     # アプリ名。英小文字・数字・ハイフン、2〜20文字。全アプリで一意
 cloud: aws               # デプロイ先クラウド。aws / azure / gcp のいずれか1つ（1アプリ＝1クラウド）

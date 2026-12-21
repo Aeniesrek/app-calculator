@@ -17,4 +17,4 @@ permissions:
 
 jobs:
   deploy:
-    uses: Aeniesrek/app-hosting-kit/.github/workflows/app-deploy.yml@develop
+    uses: Aeniesrek/app-hosting-kit/.github/workflows/app-deploy.yml@v1

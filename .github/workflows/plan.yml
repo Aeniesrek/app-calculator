@@ -12,4 +12,4 @@ permissions:
 jobs:
   plan:
     if: github.event.pull_request.head.repo.full_name == github.repository # フォークからの PR では実行しない
-    uses: Aeniesrek/app-hosting-kit/.github/workflows/app-plan.yml@develop
+    uses: Aeniesrek/app-hosting-kit/.github/workflows/app-plan.yml@v1

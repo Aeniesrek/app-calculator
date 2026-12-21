@@ -12,4 +12,4 @@ permissions:
 
 jobs:
   ci:
-    uses: Aeniesrek/app-hosting-kit/.github/workflows/app-ci.yml@develop
+    uses: Aeniesrek/app-hosting-kit/.github/workflows/app-ci.yml@v1
