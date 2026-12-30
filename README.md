@@ -46,5 +46,5 @@ BASE_URL=http://127.0.0.1:8000 pytest tests/e2e
 
 ## app-hosting-kit のバージョンを上げる
 
-`app.yaml` の `kit_version`、`.github/workflows/*.yml` の `@v1`、`requirements.txt` の `v1.zip` を **同じバージョンに揃えて** 変更する。
+`app.yaml` の `kit_version`、`.github/workflows/*.yml` の `@v1.2`、`requirements.txt` の `v1.2.zip` を **同じバージョンに揃えて** 変更する。
 一致していない場合、デプロイワークフローの安全チェックでエラーになる。

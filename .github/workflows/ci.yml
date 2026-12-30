@@ -1,4 +1,4 @@
-# CI。app-hosting-kit の app-ci.yml を呼び出す。バージョン（@v1）は app.yaml の kit_version と揃える。
+# CI。app-hosting-kit の app-ci.yml を呼び出す。バージョン（@v1.2）は app.yaml の kit_version と揃える。
 name: CI
 
 on:
@@ -12,4 +12,4 @@ permissions:
 
 jobs:
   ci:
-    uses: Aeniesrek/app-hosting-kit/.github/workflows/app-ci.yml@v1
+    uses: Aeniesrek/app-hosting-kit/.github/workflows/app-ci.yml@v1.2

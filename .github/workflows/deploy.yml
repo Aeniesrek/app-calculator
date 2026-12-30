@@ -17,4 +17,5 @@ permissions:
 
 jobs:
   deploy:
-    uses: Aeniesrek/app-hosting-kit/.github/workflows/app-deploy.yml@v1
+    uses: Aeniesrek/app-hosting-kit/.github/workflows/app-deploy.yml@v1.2
+    secrets: inherit # Environment の Secrets を使うため
